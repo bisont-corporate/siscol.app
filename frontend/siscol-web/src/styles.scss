@@ -1,0 +1,43 @@
+/* You can add global styles to this file, and also import other style files */
+@use "tailwindcss";
+@use "primeicons/primeicons.css";
+
+body {
+  padding: 0;
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  background-color: #fafbfb;
+  color: var(--text-color);
+}
+
+.mat-cursor {
+  cursor: pointer !important;
+}
+
+
+@layer components {
+  .btn-nav {
+    @apply rounded-md px-3 py-2 text-sm font-medium text-gray-300 hover:bg-gray-700 hover:text-white;
+  }
+
+  .btn-nav-active {
+    @apply rounded-md bg-gray-900 px-3 py-2 text-sm font-medium text-white;
+  }
+}
+
+
+// PrimeNG table styles
+.t-title-right {
+  text-align: right !important;
+}
+.t-title-left {
+  text-align: left !important;
+}
+.t-title-center {
+  text-align: center !important;
+}
+
+.btn-block{
+  display: block;
+    width: 100% !important;
+}

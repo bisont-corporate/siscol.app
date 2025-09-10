@@ -1,0 +1,357 @@
+<div class="my-5" style="max-width: 100% !important">
+  <div class="surface-section px-4 pb-5 md:px-6 lg:px-8">
+    <div class="flex justify-between align-items-center">
+      <div>
+        <div class="font-medium text-3xl text-900">
+          <!-- <p-button
+            class="mr-1"
+            text="true"
+            icon="pi pi-chevron-left"
+            severity="primary"
+            pTooltip="Regresar"
+            tooltipPosition="bottom"
+            [rounded]="true"
+          /> -->
+          Registrar cliente
+        </div>
+      </div>
+      <div class="mt-3 lg:mt-0">
+        <p-button
+          class="mr-3"
+          icon="pi pi-history"
+          severity="info"
+          [pTooltip]="'Última modificación del formulario: hace 3 horas'"
+          tooltipPosition="bottom"
+          [rounded]="true"
+        />
+      </div>
+    </div>
+  </div>
+
+  <div class="my-3">
+    <p-divider />
+  </div>
+
+  <section class="flex justify-center items-center min-h-screen">
+    <div class="w-full max-w-2xl space-y-4">
+      <!-- Información General -->
+      <div class="mt-9 ml-5">
+        <span class="mb-3 p-card-title">Información general</span>
+
+        <p class="text-gray-500">
+          Ingresa sus datos personales básicos para crear un nuevo cliente en el
+          sistema. Asegúrate de que la información sea correcta y esté
+          actualizada.
+        </p>
+      </div>
+
+      <p-card class="w-full">
+        <form class="space-y-5 mt-5">
+          <!-- Nombres -->
+          <div class="flex flex-col md:flex-row items-center gap-4">
+            <label
+              for="nombres"
+              class="w-full md:w-1/3 font-medium text-gray-700 text-left md:text-right"
+            >
+              Nombres
+            </label>
+            <input
+              pInputText
+              id="nombres"
+              type="text"
+              class="w-full md:w-2/3"
+            />
+          </div>
+
+          <!-- Apellidos -->
+          <div class="flex flex-col md:flex-row items-center gap-4">
+            <label
+              for="apellidos"
+              class="w-full md:w-1/3 font-medium text-gray-700 text-left md:text-right"
+            >
+              Apellidos
+            </label>
+            <input
+              pInputText
+              id="apellidos"
+              type="text"
+              class="w-full md:w-2/3"
+            />
+          </div>
+
+          <!-- Tipo de Documento -->
+          <div class="flex flex-col md:flex-row items-center gap-4">
+            <label
+              for="tipoDoc"
+              class="w-full md:w-1/3 font-medium text-gray-700 text-left md:text-right"
+            >
+              Tipo de documento
+            </label>
+            <p-select
+              [options]="tipoDocumentos"
+              placeholder="Seleccionar"
+              class="w-full md:w-2/3"
+            />
+          </div>
+
+          <!-- Documento -->
+          <div class="flex flex-col md:flex-row items-center gap-4">
+            <label
+              for="identificacion"
+              class="w-full md:w-1/3 font-medium text-gray-700 text-left md:text-right"
+            >
+              Documento
+            </label>
+            <input
+              pInputText
+              id="identificacion"
+              type="text"
+              class="w-full md:w-2/3"
+            />
+          </div>
+
+          <!-- Fecha de nacimiento -->
+          <div class="flex flex-col md:flex-row items-center gap-4">
+            <label
+              for="fechaNacimiento"
+              class="w-full md:w-1/3 font-medium text-gray-700 text-left md:text-right"
+            >
+              Fecha de nacimiento
+            </label>
+            <p-datepicker
+              class="w-full md:w-2/3"
+              [iconDisplay]="'input'"
+              [showIcon]="true"
+              inputId="icondisplay"
+              dateFormat="dd/mm/yyyy"
+            />
+          </div>
+        </form>
+      </p-card>
+
+      <div class="mt-5">
+        <p-divider />
+      </div>
+
+      <!-- Información de Contacto -->
+      <div class="mt-9 ml-5">
+        <span class="mb-3 p-card-title">Información de contacto</span>
+
+        <p class="text-gray-500">
+          Proporciona los medios de contacto y dirección de residencia actual
+          para el cliente.
+        </p>
+      </div>
+
+      <p-card class="w-full">
+        <form class="space-y-5">
+          <!-- Celular -->
+          <div class="flex flex-col md:flex-row items-center gap-4">
+            <label
+              for="celular"
+              class="w-full md:w-1/3 font-medium text-gray-700 text-left md:text-right"
+            >
+              Celular
+            </label>
+            <input pInputText id="celular" type="tel" class="w-full md:w-2/3" />
+          </div>
+
+          <!-- Teléfono -->
+          <div class="flex flex-col md:flex-row items-center gap-4">
+            <label
+              for="telefono"
+              class="w-full md:w-1/3 font-medium text-gray-700 text-left md:text-right"
+            >
+              Teléfono
+            </label>
+            <input
+              pInputText
+              id="telefono"
+              type="tel"
+              class="w-full md:w-2/3"
+            />
+          </div>
+
+          <!-- Correo -->
+          <div class="flex flex-col md:flex-row items-center gap-4">
+            <label
+              for="correo"
+              class="w-full md:w-1/3 font-medium text-gray-700 text-left md:text-right"
+            >
+              Correo
+            </label>
+            <input
+              pInputText
+              id="correo"
+              type="email"
+              class="w-full md:w-2/3"
+            />
+          </div>
+
+          <!-- Dirección -->
+          <div class="flex flex-col md:flex-row items-center gap-4">
+            <label
+              for="direccion"
+              class="w-full md:w-1/3 font-medium text-gray-700 text-left md:text-right"
+            >
+              Dirección
+            </label>
+            <input
+              pInputText
+              id="direccion"
+              type="text"
+              class="w-full md:w-2/3"
+            />
+          </div>
+
+          <!-- Ciudad -->
+          <div class="flex flex-col md:flex-row items-center gap-4">
+            <label
+              for="ciudad"
+              class="w-full md:w-1/3 font-medium text-gray-700 text-left md:text-right"
+            >
+              Ciudad
+            </label>
+            <input pInputText id="ciudad" type="text" class="w-full md:w-2/3" />
+          </div>
+        </form>
+      </p-card>
+
+      <div class="mt-5">
+        <p-divider />
+      </div>
+
+      <!-- Entidades del Estado -->
+      <div class="mt-9 ml-5">
+        <span class="mb-3 p-card-title">Entidades del estado</span>
+
+        <p class="text-gray-500">
+          Selecciona las entidades del sistema de seguridad social a las que
+          está afiliado actualmente el cliente.
+        </p>
+      </div>
+
+      <p-card class="w-full">
+        <form class="space-y-5">
+          <!-- AFP -->
+          <div class="flex flex-col md:flex-row items-center gap-4">
+            <label
+              for="afp"
+              class="w-full md:w-1/3 font-medium text-gray-700 text-left md:text-right"
+            >
+              AFP
+            </label>
+            <p-select
+              [options]="afp"
+              placeholder="Seleccionar"
+              class="w-full md:w-2/3"
+            />
+            <span class="mat-cursor">
+              <i
+                class="pi pi-question-circle"
+                style="color: #708090"
+                pTooltip="Administradora de fondos de pensiones y de censatía"
+              ></i>
+            </span>
+          </div>
+
+          <!-- ARL -->
+          <div class="flex flex-col md:flex-row items-center gap-4">
+            <label
+              for="arl"
+              class="w-full md:w-1/3 font-medium text-gray-700 text-left md:text-right"
+            >
+              ARL
+            </label>
+            <p-select
+              [options]="arl"
+              placeholder="Seleccionar"
+              class="w-full md:w-2/3"
+            />
+            <span class="mat-cursor">
+              <i
+                class="pi pi-question-circle"
+                style="color: #708090"
+                pTooltip="Aseguradora de riesgos laborales"
+              ></i>
+            </span>
+          </div>
+
+          <!-- CCF -->
+          <div class="flex flex-col md:flex-row items-center gap-4">
+            <label
+              for="ccf"
+              class="w-full md:w-1/3 font-medium text-gray-700 text-left md:text-right"
+            >
+              CCF
+            </label>
+            <p-select
+              [options]="ccf"
+              placeholder="Seleccionar"
+              class="w-full md:w-2/3"
+              [loading]="true"
+            />
+            <span class="mat-cursor">
+              <i
+                class="pi pi-question-circle"
+                style="color: #708090"
+                pTooltip="Cajas de compensación familiar"
+              ></i>
+            </span>
+          </div>
+
+          <!-- EPS -->
+          <div class="flex flex-col md:flex-row items-center gap-4">
+            <label
+              for="eps"
+              class="w-full md:w-1/3 font-medium text-gray-700 text-left md:text-right"
+            >
+              EPS
+            </label>
+            <p-select
+              [options]="eps"
+              placeholder="Seleccionar"
+              class="w-full md:w-2/3"
+            />
+            <span class="mat-cursor">
+              <i
+                class="pi pi-question-circle"
+                style="color: #708090"
+                pTooltip="Entidades promotoras de salud"
+              ></i>
+            </span>
+          </div>
+        </form>
+      </p-card>
+
+      <div class="mt-5">
+        <p-divider />
+      </div>
+
+      <!-- Footer -->
+      <div class="flex flex-col sm:flex-row justify-between gap-4 mt-4">
+        <p-progressSpinner
+          [style]="{
+            width: '35px',
+            height: '35px',
+          }"
+        >
+        </p-progressSpinner>
+        <div class="">
+          <p-button
+            class="mr-2"
+            label="Cancelar"
+            variant="text"
+            severity="danger"
+          />
+          <p-button
+            label="Guardar cliente"
+            pTooltip="Crear un nuevo registro"
+            tooltipPosition="right"
+            [raised]="true"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

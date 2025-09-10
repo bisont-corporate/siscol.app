@@ -1,0 +1,47 @@
+<div class="my-5 flex justify-center max-h-1/2" *ngFor="let option of options">
+  <p-card [header]="option.label">
+    <div class="flex justify-content-middle">
+      <div class="sm:divide-y sm:divide-gray-200">
+        <!-- Government entities list -->
+        <div *ngFor="let item of option.items">
+          <div
+            class="py-3 sm:py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6 mat-cursor ripple-box"
+            pRipple
+            [routerLink]="[item.route]"
+          >
+            <div class="flex items-center text-sm font-medium text-gray-900">
+              <p-avatar
+                [icon]="item.icon"
+                class="mr-4"
+                size="normal"
+                shape="circle"
+              />
+
+              <div
+                class="flex flex-col justify-center items-start max-w-[12rem]"
+              >
+                <p class="ml-2">{{ item.name }}</p>
+                <p
+                  class="ml-2 text-sm font-medium text-gray-500 truncate max-w-xs"
+                  [title]="item.description"
+                >
+                  {{ item.description }}
+                </p>
+              </div>
+            </div>
+            <div
+              class="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2 flex justify-end items-center"
+            >
+              <p-button
+                icon="pi pi-chevron-right"
+                [rounded]="true"
+                severity="secondary"
+                [text]="true"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </p-card>
+</div>

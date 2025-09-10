@@ -1,0 +1,97 @@
+🧩 Flujo de Información del Sistema de Gestión de Afiliados
+1. Registro del Cliente
+Formulario de Captura:
+
+Nombres y apellidos
+
+Tipo y número de documento
+
+Empresa
+
+EPS / Fondo de pensiones / ARL / Caja de compensación
+
+Fecha de afiliación
+
+Salario base / Tarifa
+
+Dirección, teléfono, email, observaciones
+
+Estado inicial: afiliado
+
+Fecha de ingreso al sistema (registro): Se guarda automáticamente.
+
+2. Gestión de Recaudo
+Opciones de pago:
+
+Pago inmediato → registra fecha_pago y valor_pagado
+
+Pago diferido → establece fecha_vencimiento = 10 del mes siguiente
+
+Datos del período de recaudo:
+
+fecha_corte (fin del período de cobro)
+
+mes_a_facturar
+
+valor_tarifa
+
+Estado de recaudo:
+
+pendiente, pagado, vencido
+
+3. Proceso Mensual de Recaudo (Automatizable)
+Genera un nuevo período de cobro cada mes (basado en fecha_corte anterior) [?]
+
+Si el cliente tiene pagos pendientes:
+
+Se notifica
+
+Se bloquean ciertas acciones hasta regularización
+
+4. Retiro del Cliente
+El cliente puede solicitar su retiro
+
+Condición: Solo si todos los pagos están al día
+
+Si no lo está: el sistema calcula y muestra el saldo adeudado con detalle por cada ítem no pagado.
+
+Si está al día, se cambia su estado = retirado
+
+Fecha de retiro también se guarda.
+
+📦 Modelo de Datos Sugerido (Simplificado)
+ts
+Copiar
+Editar
+interface Cliente {
+  id: string;
+  nombre: string;
+  apellido: string;
+  documento: string;
+  estado: 'afiliado' | 'retirado';
+  empresa: string;
+  eps: string;
+  fondoPension: string;
+  arl: string;
+  cajaCompensacion: string;
+  salarioBase: number;
+  direccion: string;
+  telefono: string;
+  email: string;
+  observaciones?: string;
+  fechaRegistro: Date;
+  fechaRetiro?: Date;
+  pagos: Recaudo[];
+}
+
+interface Recaudo {
+  id: string;
+  clienteId: string;
+  periodo: string; // ej: '2025-05'
+  fechaCorte: Date;
+  fechaVencimiento: Date;
+  fechaPago?: Date;
+  estado: 'pendiente' | 'pagado' | 'vencido';
+  valor: number;
+  concepto: 'eps' | 'arl' | 'pension' | 'compensacion';
+}

@@ -1,0 +1,58 @@
+1. RECAUDO ESPECIAL SALUD
+    tarifa | empresa | eps | fecha afiliacion eps | contratista
+2. RECAUDO ESPECIAL SALUD PENSION ARL 1
+    arl | fecha arl | fondo de pension | fecha pension
+3. RECAUDO EXCENTO SALUD PENSION ARL 1 CAJA
+    arl | fecha arl | fondo de pension | fecha pension
+
+
+4. RECAUDO SALUD
+    eps | fecha eps
+
+5. RECAUDO SALUD ARL 1
+    eps | fecha eps | arl | fecha arl
+
+6. RECAUDO SALUD ARL 2
+    eps | fecha eps | arl | fecha arl
+
+7. RECAUDO SALUD ARL 3
+    eps | fecha eps | arl | fecha arl
+
+8. RECAUDO SALUD ARL 4
+    eps | fecha eps | arl | fecha arl
+
+
+
+Necesitamos adicionar interfaces:
+ 1. Crear una interfaz para métodos de pago [X]
+ 2. Crear una interfaz para tickets / clientes
+ 3. Crear una interfaz para crear conceptos de pago [X]
+ 4. Crear una interfaz para crear novedades
+ 5. Crear una interfaz para generar otros ingresos
+    | tipo de ingreso: Cambio de tarifa, Consignaciones, Pago retiro, Pago extras, Pagos saldos, Prestaciones economicas, venta de planilla
+    | tipo de pago
+    | cliente
+    | total / valor
+    | concepto u observacion
+ 6. Crear una interfaz para generar gastos
+    | tipo de gasto: Aporte operador, Arrendamiento, Domiciliario, Honorarios, Impuestos, etc
+    | tipo de pago
+    | cliente
+    | total / valor
+    | concepto u observacion
+  7. Crear una interfaz para reportes
+
+Tener en cuenta:
+ 1. Conceptos de pago
+    | El recaudo se hace una vez al mes, debe tener una fecha registro, una fecha de corte
+    | Si ya se efectuó el pago se debe tomar la fecha del siguiente corte
+    | El usuario se puede dar de baja, lo que se conoce como un estado en el sistema "retiro". Para realizar el retiro se debe estar al día
+      en los saldos de recaudo, si no está al día el sistema arroja la última tarifa segín el concepto que corresponda facturar.
+    | si el usuario se encuentra retirado el concepto permitido es tipo Reactivación de los servicios
+    | Concepto de Pago:
+      - El cliente se encuentra retirado.
+      - El concepto permitido es tipo Reactivación de los servicios
+      - El ultimo pago se realizo en periodos inferiores.
+      - Segun la fecha de corte. El periodo de pago corresponde al mes 04.
+
+ 2. Crear orden de afiliacion, un servicio en el servidor para generar los periodos de cobro automáticamente o evaluar si el cliente realiza la acción para cada mes

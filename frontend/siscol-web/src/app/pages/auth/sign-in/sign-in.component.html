@@ -1,0 +1,86 @@
+<div class="min-h-screen flex items-center justify-center px-4">
+  <div class="w-full max-w-sm space-y-6">
+    <!-- Logo y título -->
+    <div class="text-center">
+      <img
+        class="mx-auto h-10 w-auto"
+        src="https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=indigo&shade=600"
+        alt="Your Company"
+      />
+      <h2 class="mt-6 text-2xl font-bold tracking-tight text-gray-900">
+        Iniciar sesión
+      </h2>
+      <p class="mt-2 text text-gray-500">
+        Ingresa con tus credenciales de acceso
+      </p>
+    </div>
+
+    <!-- Card de formulario -->
+    <p-card class="w-full">
+      <form class="space-y-5 mt-4">
+        <!-- Correo -->
+        <div class="flex flex-col gap-1">
+          <label for="correo" class="font-medium text-gray-700">
+            Correo electrónico
+          </label>
+          <input
+            pInputText
+            id="correo"
+            type="email"
+            class="w-full"
+            placeholder="ejemplo@correo.com"
+          />
+        </div>
+
+        <!-- Contraseña -->
+        <div class="flex flex-col gap-1">
+          <label for="password" class="font-medium text-gray-700">
+            Contraseña
+          </label>
+          <input
+            pInputText
+            id="password"
+            type="password"
+            class="w-full"
+            placeholder="••••••••"
+          />
+        </div>
+
+        <div class="mt-5">
+          <p-divider />
+        </div>
+
+        <!-- Footer -->
+        <div class="gap-4 mt-4">
+          <!-- <p-progressSpinner
+            [style]="{
+              width: '35px',
+              height: '35px',
+            }"
+          >
+          </p-progressSpinner> -->
+          <p-button
+            label="Iniciar sesión"
+            class="w-auto"
+            [raised]="true"
+            styles="width: 100% !important;"
+          />
+        </div>
+      </form>
+    </p-card>
+    <div class="mt-5">
+      <p-divider />
+    </div>
+
+    <!-- Enlaces opcionales -->
+    <div class="text-center text-gray-500">
+      ¿Olvidaste tu contraseña?
+      <a
+        href="#"
+        class="text-indigo-600 hover:underline"
+        [routerLink]="['../password/recovery']"
+        >Recupérala aquí</a
+      >
+    </div>
+  </div>
+</div>
